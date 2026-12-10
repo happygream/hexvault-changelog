@@ -1,5 +1,21 @@
 
 
+## [6.40.84] — 2026-12-10
+### Security
+- Removed the server endpoint that the browser extension used for phishing checks. It received the address of each site visited while signed in. From extension 1.1.0 the check runs inside the extension and no visited addresses are sent.
+### Changed
+- Rewrote the extension security page to match how extension 1.1 works: what is and is not encrypted in its local storage, that its content script runs on every page, how logins are matched to sites, and that breach checks are run by the web app. Removed a link that said the extension source was public.
+- The extension page no longer mentions biometric unlock.
+
+## [6.40.83] — 2026-12-10
+### Security
+- Each account now has a vault key that is stored only in wrapped form, locked by a key derived from your master password with Argon2id. Your master password unlocks the vault key rather than being the source of it. New accounts get a random vault key at first sign-in; existing accounts are converted the next time they sign in, with nothing re-encrypted.
+- A wrong master password is now detected in the browser when the vault key fails to unlock.
+### Fixed
+- You can change your master password. The Change Password button in Settings opened the two-factor dialog instead, and a change would have left every entry unreadable. Changing it now re-locks the vault key under the new password and leaves your entries untouched.
+### Changed
+- After a password reset by email, the account starts a new vault key at the next sign-in. Entries saved before the reset stay unreadable, as before: without the old master password they cannot be recovered by anyone.
+
 ## [6.40.82] — 2026-12-10
 ### Fixed
 - Cards, bank accounts, identity documents, Wi-Fi networks, licence keys and SSH keys now keep their type and details after the vault reloads. They were saved correctly but shown and edited as plain logins.

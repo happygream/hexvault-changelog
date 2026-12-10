@@ -1,5 +1,55 @@
 
 
+## [6.40.80] — 2026-12-04
+### Security
+- Sign-in no longer sends your master password to the server. Your browser now derives a separate login key from it with Argon2id, using a per-account login salt that is independent of the vault salt, and sends only that key. This applies to sign-in, registration, password change, password reset, account deletion, vault unlock, 2FA confirmation and invite acceptance. Accounts created before this release need a password reset to sign in.
+- Breach scanning now runs entirely in the browser using the Have I Been Pwned k-anonymity API. Only a breach count per entry is sent to the server. The server rejects any request that contains a password.
+- The Content-Security-Policy is now applied to every page, including the vault app, share links and password reset. Every page also sends X-Frame-Options, X-Content-Type-Options and Referrer-Policy.
+- Developer endpoints are disabled in production unless the signed-in user is listed in DEV_USER_IDS.
+- Rate limits now apply on 22 endpoints where they were declared but not enforced, including contact, invite acceptance and resend-verification.
+- A session whose validity cannot be confirmed is now refused instead of allowed through.
+- Updated PyJWT, requests and cryptography to versions without known advisories.
+### Fixed
+- SCIM provisioning, organisation webhooks and encrypted storage of SSO and cloud-backup keys were missing from the production image and are now included.
+- Account deletion and vault unlock failed to verify the password for accounts using Argon2id hashes.
+- The cloud-backup sign-in window failed to load and did not escape its status message.
+- Annual billing notes on the pricing table were shown in monthly mode.
+### Changed
+- Site wording corrected throughout: pricing (Pro £6.99, Family £9.99), platform availability (Chrome and Firefox extensions, Windows and Linux apps; Edge and macOS coming soon), audit and certification status, and company details. The security, trust and privacy pages now describe the new sign-in design.
+- Removed the animated particle layer from the homepage hero.
+
+## [6.40.79] — 2026-10-13
+### Fixed
+- 2FA setup QR code could be hidden by ad blockers / privacy filters (e.g. uBlock Origin cosmetic rules targeting the image element), leaving users on a hardened browser (reported on Parrot OS Firefox) with no visible code. The QR is generated in-browser and set as a data URL, so nothing is blocked at the network layer — the element itself was being cosmetically hidden. Added a self-heal: after rendering, HexVault detects if the QR element was hidden or zeroed by a filter and rebuilds it under a fresh random element id with forced inline visibility (a static cosmetic rule can't target a name it doesn't know), un-hides any collapsed ancestors, and surfaces the manual entry key with a clear note. The manual key remains the guaranteed fallback, so 2FA setup is never blocked.
+
+## [6.40.78] — 2026-09-15
+### Fixed
+- Changelog categorisation: the recent redesign work (de-templating, removing AI-look tells, flattening buttons, the uptime ribbon, dot removals) had been logged under "Changed", which has no filter pill, so none of it surfaced under the "Redesigned" filter on the changelog page. Recategorised all of it as "Redesigned", and normalised older "Redesign" section headers to "Redesigned" so they match the filter and get the correct tag colour. The Redesigned filter now shows the full design history. Also added **Changed** and **Security** filter pills to the changelog page (previously those entries only appeared under "All"), and aligned every pill's active colour to its entry-tag colour so the filter bar is coherent. Also fixed the changelog search bar changing width when a filter's "N results" count appeared — it is now a stable fixed width.
+
+## [6.40.77] — 2026-09-14
+### Added
+- New blog post: "Our product looked AI-generated. Here's what gave it away." — a design post-mortem on the tells that make software look generated (pulsing status dots, gradient buttons, everything centred, interfaces that "breathe", fake window chrome) and what we changed, framed around why craft signals trust for a security product. Route /blog/looked-ai-generated, featured card on the blog index, sitemap entry, sticky TOC with working scroll-spy. ~1,600 words.
+
+## [6.40.76] — 2026-09-14
+### Redesigned
+- Removed the remaining emerald "status/accent" dots that appeared before section eyebrows and labels across the marketing site — the download-page "HexVault apps & extensions" eyebrow dot (.dl-eyebrow-dot), the landing HexGuard eyebrow dot (.smb-ai-dot), the extension "Live" browser dot (.dot-live), and the in-app activity-feed dot (.activity-feed-dot). These were class-based/CSS dots that earlier passes (which targeted inline and animated dots) missed. A full sweep now confirms no decorative green dots remain on any marketing page. Kept multi-state status indicators (service up/down, integrity, breach/weak alerts) and grey typographic separators, which convey real state.
+
+## [6.40.75] — 2026-09-14
+### Redesigned
+- Removed the remaining static emerald "status" dots on the landing page that read as an AI tell: the "Most popular for teams" pricing badge dot, the "Vault context loaded" dot in the HexGuard demo mockup, and the "Google Workspace / synced" dot in the directory-sync mockup. Converted the three green dot bullets in the HexGuard AI feature list to checkmarks, matching how the pricing cards mark features. No green live/status dots remain on the marketing pages.
+
+## [6.40.74] — 2026-09-14
+### Redesigned
+- Removed the remaining decorative "alive" animations that read as an AI-generated tell: the landing hero headline glow, the cards/forms that slowly "breathe", the button idle-glow, the tag ping, the Pro pricing-badge pulse-glow, and the founder-card dot pulse. Also de-animated the in-app vault posture ring and removed dead pulsing-dot CSS (.live-dot / .online-dot / .htag-dot / dead .status-dot rules). Kept genuinely functional alerts (the breach-alarm red pulse, the phishing-warning demo). Nothing pulses decoratively anymore.
+
+## [6.40.73] — 2026-09-14
+### Redesigned
+- Status page: replaced the 90-day uptime histograms (thin per-day bars) with a continuous uptime ribbon — an SVG area whose top line runs flat emerald on healthy days and dips to amber (degraded) or red (outage) on bad days, with a soft fill beneath. Reads as one continuous health signal rather than a generic status-page bar chart. Per-day hover tooltips (date · uptime% · avg latency) and the up/degraded/down colour coding are preserved. Also removed the pulsing "ping" ring on the status banner dot (the same AI-tell animation removed elsewhere in 6.40.72) — the dot is now a clean solid indicator.
+
+## [6.40.72] — 2026-09-14
+### Redesigned
+- Removed the pulsing "live status" dots that read as a generic AI-SaaS tell: the emerald dot on the HexGuard marketing page (both the "AI Security Intelligence" eyebrow and the "Vault context loaded" demo line), the green online dot on the app header avatar, and the pulsing dot in the app HexGuard chat header. Also de-animated the admin Live Security indicator and the offline-page connection dot so nothing pulses. Status text is unchanged; only the animated dots are gone.
+
 ## [6.40.71] — 2026-08-31
 ### Changed
 - Flattened the gradient-filled primary buttons across the app and admin panel to solid brand violet (#6355ff), which reads more intentional and less templated. Small accent gradients (sidebar icon, brand logo, badges, security-score ring) left alone.

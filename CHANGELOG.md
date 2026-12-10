@@ -1,5 +1,16 @@
 
 
+## [6.40.81] — 2026-12-10
+### Security
+- Notes, authenticator (TOTP) secrets and the details of card, bank, identity, licence and SSH key entries are now encrypted in your browser before they are sent, with a key derived from your vault key. Until this release only the password field was encrypted and these fields were stored on the server as plain text. Existing entries are encrypted automatically in the background the next time you unlock your vault.
+- The server now refuses to store these fields unless they arrive encrypted.
+- Not yet encrypted: entry names, usernames and website addresses, and the notes and authenticator secrets of Family and Team vault entries.
+### Fixed
+- Updating only part of an entry, such as changing just the password, no longer clears its name, notes, authenticator secret, folder or expiry date.
+- Notes on entries shared with you are no longer sent to you in a form you cannot read.
+### Changed
+- Corrected the LastPass comparison, migration, About and Trust pages, which said website addresses and all vault data were encrypted.
+
 ## [6.40.80] — 2026-12-04
 ### Security
 - Sign-in no longer sends your master password to the server. Your browser now derives a separate login key from it with Argon2id, using a per-account login salt that is independent of the vault salt, and sends only that key. This applies to sign-in, registration, password change, password reset, account deletion, vault unlock, 2FA confirmation and invite acceptance. Accounts created before this release need a password reset to sign in.

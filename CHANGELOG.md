@@ -1,5 +1,9 @@
 
 
+## [6.40.87] — 2026-12-10
+### Security
+- The server now passes the desktop app a signed release manifest. From desktop 1.1.2 the app only installs an update whose manifest is signed with the HexVault release key and whose file matches the size and hash in it, so a compromised server or download host cannot push an update.
+
 ## [6.40.86] — 2026-12-10
 ### Fixed
 - Password reset now goes to the account whose username you enter, and only if the email address belongs to that account. The username was previously ignored, so entering one account's username with another account's email reset the wrong account.

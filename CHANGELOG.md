@@ -1,5 +1,17 @@
 
 
+## [6.40.86] — 2026-12-10
+### Fixed
+- Password reset now goes to the account whose username you enter, and only if the email address belongs to that account. The username was previously ignored, so entering one account's username with another account's email reset the wrong account.
+- If you mistyped your email address when registering, you can now correct it from the sign-in screen, or have the verification email sent again. Before this there was no way to do either without being signed in.
+### Changed
+- The reset request and the reset page now say plainly that a reset does not recover your vault: entries saved before it can no longer be read. The reset page asks you to confirm you understand before it proceeds.
+- gmail.com and googlemail.com addresses, with or without dots or a "+tag", are treated as one address when registering, since they are one inbox. Existing accounts are not affected.
+
+## [6.40.85] — 2026-12-10
+### Fixed
+- Accounts created before 4 December 2026 could not sign in after the move to login keys in 6.40.80, and a password reset would have left their saved entries unreadable. After a failed sign-in the page now offers "Upgrade your sign-in". It confirms your existing master password once, switches the account to a login key, and signs you in with your vault intact. If you have such an account, use this and do not reset your password.
+
 ## [6.40.84] — 2026-12-10
 ### Security
 - Removed the server endpoint that the browser extension used for phishing checks. It received the address of each site visited while signed in. From extension 1.1.0 the check runs inside the extension and no visited addresses are sent.

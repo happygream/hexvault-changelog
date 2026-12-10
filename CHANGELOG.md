@@ -1,5 +1,13 @@
 
 
+## [6.40.82] — 2026-12-10
+### Fixed
+- Cards, bank accounts, identity documents, Wi-Fi networks, licence keys and SSH keys now keep their type and details after the vault reloads. They were saved correctly but shown and edited as plain logins.
+- An authenticator secret pasted into the entry form is now saved. It showed a live code preview but was dropped on save.
+- The entry form no longer stalls on the last step when a hidden field is empty; entries without a password field can be saved.
+### Security
+- The offline copy of the vault kept by the browser now holds only what the server sent, which is ciphertext for passwords, notes, authenticator secrets and entry details.
+
 ## [6.40.81] — 2026-12-10
 ### Security
 - Notes, authenticator (TOTP) secrets and the details of card, bank, identity, licence and SSH key entries are now encrypted in your browser before they are sent, with a key derived from your vault key. Until this release only the password field was encrypted and these fields were stored on the server as plain text. Existing entries are encrypted automatically in the background the next time you unlock your vault.

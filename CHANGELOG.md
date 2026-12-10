@@ -1,10 +1,27 @@
 
 
+## [6.40.91] — 2026-12-10
+### Changed
+- Fonts are now served from hexvault.co.uk. Pages previously loaded them from Google Fonts, which meant each visitor's browser contacted Google. No page on the site now loads anything from another company.
+- The admin console loads its charting script from our own server instead of a public CDN.
+- Rewrote the Cookie Policy to match what the site does: one sign-in cookie (hexvault_session), plus settings kept in your browser, which the previous version did not mention. The privacy policy's cookie section now says the same.
+- The notice on the home page now says what we store and links to the Cookie Policy. It no longer asks you to accept anything, because nothing we store needs consent.
+### Fixed
+- The cookie notice on the home page was never displayed, because of a markup error that left it inside a hidden part of the page. The same error hid the "back to top" button and the contents of the contact form window. All three now show.
+### Security
+- Tightened the content security policy: pages may no longer load styles or fonts from Google, or scripts from a public CDN.
+
+## [6.40.90] — 2026-12-10
+### Security
+- The server now identifies each visitor by their own address. It was seeing the address of our internal proxy for every request, so sign-in rate limits and the lockout after repeated wrong passwords were shared by all visitors: enough failed sign-ins by anyone could block sign-in for everyone for an hour. Limits and lockouts now apply to each visitor separately.
+### Fixed
+- The location shown against a sign-in, and the "new country" check, now reflect where the sign-in came from. They showed "Unknown" before.
+
 ## [6.40.89] — 2026-12-10
 ### Security
-- Signing in no longer sends your IP address to an outside service. The approximate location shown against your devices, and the "new country" sign-in check, used a lookup at ip-api.com made over an unencrypted connection. Both now use a location database stored on the HexVault server, so the address never leaves it.
+- Removed a location lookup that was set to send the sign-in IP address to an outside service (ip-api.com) over an unencrypted connection. On our server that lookup was being blocked by our own DNS filtering, and for nearly all sign-ins it was only given the address of our internal proxy. We have no sign that a visitor's address reached the service, though we cannot rule it out for a handful of earlier sign-ins. Locations are now looked up in a database stored on the HexVault server.
 ### Changed
-- Sign-in no longer waits on that outside lookup, which could add up to four seconds when the service was slow.
+- Sign-in no longer attempts that outside lookup, which could add up to four seconds.
 
 ## [6.40.88] — 2026-12-10
 ### Fixed

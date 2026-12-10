@@ -1,5 +1,11 @@
 
 
+## [6.40.89] — 2026-12-10
+### Security
+- Signing in no longer sends your IP address to an outside service. The approximate location shown against your devices, and the "new country" sign-in check, used a lookup at ip-api.com made over an unencrypted connection. Both now use a location database stored on the HexVault server, so the address never leaves it.
+### Changed
+- Sign-in no longer waits on that outside lookup, which could add up to four seconds when the service was slow.
+
 ## [6.40.88] — 2026-12-10
 ### Fixed
 - Family vault: entries shared with your family can now be opened by the other members. Until now a shared entry was encrypted with the personal key of whoever shared it, so nobody else in the family could open its password. Each family now has its own key, created in the owner's browser and passed to each member encrypted to that member's public key. A new member gets access the next time someone who already has the key signs in.

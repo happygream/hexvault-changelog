@@ -1,5 +1,22 @@
 
 
+## [6.40.88] — 2026-12-10
+### Fixed
+- Family vault: entries shared with your family can now be opened by the other members. Until now a shared entry was encrypted with the personal key of whoever shared it, so nobody else in the family could open its password. Each family now has its own key, created in the owner's browser and passed to each member encrypted to that member's public key. A new member gets access the next time someone who already has the key signs in.
+- Team vault: saving a team credential no longer fails. The server was rejecting every credential encrypted with the team key.
+- Team vault: members who joined an organisation were never given the team key, because the key an admin left for them was not delivered at sign-in. It is now delivered at sign-in, or when the Team tab is opened.
+- Team vault: the owner of an organisation that has no team key now creates one at sign-in.
+- Signing out now clears the team and family keys from the page.
+### Security
+- Notes on Family and Team vault entries are now encrypted in the browser with that vault's key before they are sent, like passwords. They were previously stored as plain text.
+- A Family or Team entry can no longer be saved unless it is encrypted with that vault's shared key, and the server refuses notes that arrive unencrypted.
+- A member can only store a copy of the team key if an admin has granted it to them, and a member's key registration no longer overwrites a stored copy.
+- Removing a family member, or resetting a password, removes that member's stored family key material.
+### Known limits
+- Entry names, usernames and website addresses in Family and Team vaults are not encrypted.
+- Members' public keys are distributed by the server and are not yet verified between members, so key sharing protects against someone reading the database, not against a server that substitutes a member's public key.
+- Removing a member does not change the vault's key. Change any passwords that member had access to.
+
 ## [6.40.87] — 2026-12-10
 ### Security
 - The server now passes the desktop app a signed release manifest. From desktop 1.1.2 the app only installs an update whose manifest is signed with the HexVault release key and whose file matches the size and hash in it, so a compromised server or download host cannot push an update.

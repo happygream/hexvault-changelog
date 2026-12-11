@@ -1,5 +1,11 @@
 
 
+## [6.40.99] — 2026-12-11
+### Changed
+- Admin console: removed the coloured status dots throughout (the pulsing "Live" dot on section headers, and the dots beside audit log rows, alerts, pending invites, approvals, activity events, connection status and tour hints). The text beside each one already said what it was.
+- Admin console: anomaly alerts now show their severity as a word, since the dot was the only place it appeared.
+- Admin console: the member composition legend uses square colour keys.
+
 ## [6.40.98] — 2026-12-11
 ### Fixed
 - Admin console on phones: the menu was a strip along the bottom of the screen with all 52 sections squeezed into it, which could not be read or used. It is now the normal sidebar, opened from a Menu button in a bar at the top that also shows which section you are in.

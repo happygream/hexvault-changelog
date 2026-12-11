@@ -1,5 +1,12 @@
 
 
+## [6.40.98] — 2026-12-11
+### Fixed
+- Admin console on phones: the menu was a strip along the bottom of the screen with all 52 sections squeezed into it, which could not be read or used. It is now the normal sidebar, opened from a Menu button in a bar at the top that also shows which section you are in.
+- Admin console on phones: side-by-side panels (AI Advisor, Breach Alarm, Policy Simulator and others) ran off the edge of the screen. They now stack.
+- Admin console on phones: buttons and dropdowns are large enough to tap, text boxes no longer make iPhones zoom in, and the quick actions button sits bottom right instead of over the content.
+- Admin console: the member composition chart no longer pushes its legend off the card on phones, and the smallest labels are now 11px.
+
 ## [6.40.97] — 2026-12-11
 ### Security
 - Team audit log and member list: names were placed into the page without being escaped. A team member could save a credential whose name contained page markup, and it would be rendered when an admin opened the audit log. Scripts were already blocked by the content security policy, so this could alter the page but not run code. All names, emails and titles on those screens are now shown as plain text.

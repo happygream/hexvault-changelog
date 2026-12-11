@@ -1,5 +1,53 @@
 
 
+## [6.40.96] — 2026-12-11
+### Fixed
+- Website on phones: the cookie notice covered about a third of the screen. It is now one short strip.
+- Website on phones: the Cookie Policy page scrolled sideways and cut text off at the edge. Its tables now stack to fit.
+- Website on phones: Sign In and Start Free Trial are at the top of the menu instead of under every link, and the menu button is a full-size tap target.
+- Website on phones: the footer is two columns of links with room to tap, instead of one long list of small ones.
+- Website on phones: the blog breadcrumb no longer breaks words in half.
+- Website on phones: the smallest labels are now at least 11px and card descriptions 13px, across all 48 public pages.
+- Home page on phones: the three device figures sit side by side again instead of stacking.
+
+## [6.40.95] — 2026-12-11
+### Fixed
+- On phones, the buttons at the top of the vault ran off the side of the screen, so notifications, the menu, sign out and the light and dark button could not be reached. They now sit on one row under the logo.
+- On phones, the vault toolbar took most of a screen with one button per line. It is now two short rows with Add Password full width underneath.
+- On phones, the left menu showed one item at a time. It is now a row you swipe along.
+- On phones, the Activity Log and View Dashboard buttons could run off the edge on narrow screens. They now share the row.
+- The Add Entry window title no longer overlaps the close button on phones.
+- The search box no longer shows keyboard shortcuts on phones, and typing in it no longer makes iPhones zoom in.
+- Entry rows on phones drop the "updated" time so names and usernames are not cut short.
+- Emails: the weekly digest was wider than a phone screen. Its four figures are now two rows of two.
+
+## [6.40.94] — 2026-12-10
+### Security
+- The web app no longer fetches site icons. The icon next to each entry was loaded from Google, which told Google the address of every site saved in your vault each time the list was shown. Entries now show their initials only, and the app can no longer load images from any other site.
+### Fixed
+- Emails: the logo was missing in Gmail and Outlook, and some text could be unreadable in Outlook. All emails now use one layout built from parts those apps support.
+- Emails: the notice sent when directory sync suspends a member was failing to send. The account deletion email now matches the others.
+- Emails: trial tips, the weekly digest and expiry reminders now carry a working link to stop them, and trial tips respect that choice.
+- The password reset email now explains that a reset does not recover your vault.
+- The light and dark button no longer sits on top of content when the vault page scrolls. It is in the header with the other buttons.
+- On phones, the six summary cards are a compact two-column grid, so the password list is not far down the page.
+- Keyboard focus is now always visible on buttons and links, and the app honours the system setting to reduce motion.
+### Changed
+- Sign-in screen: removed the example score card, the pipeline strip and the coloured dots, none of which showed real information. The description now says exactly what is encrypted.
+- Emails and the app use plainer wording. The subscription email no longer lists a plan or a feature that does not exist.
+- Small labels in the vault are no smaller than 11px.
+
+## [6.40.93] — 2026-12-10
+### Fixed
+- Vault dashboard: the security score card now lines up with the rest of the page. On wide screens it sat against the left edge, away from everything else.
+- Vault dashboard: the "Security Overview" heading has room around it, and its Activity Log and View Dashboard buttons sit on the right of the same line instead of underneath.
+- Vault dashboard: the gap between the two side panels matches the other gaps, and the left menu no longer ends in a stray divider line.
+- Vault dashboard: the line under each number now reflects the number. Zero weak, breached or reused passwords shows "None found" in green rather than a red "Needs attention" or "Reused passwords".
+
+## [6.40.92] — 2026-12-10
+### Fixed
+- The sign-in risk check failed whenever it could work out which country a sign-in came from, because of a faulty database query, and fell back to recording the sign-in as low risk with an unknown location. Until 6.40.90 the country was never known, so the fault had never shown. Sign-ins are now assessed and recorded with their location, and a sign-in from a country you have not used before raises the risk level as intended.
+
 ## [6.40.91] — 2026-12-10
 ### Changed
 - Fonts are now served from hexvault.co.uk. Pages previously loaded them from Google Fonts, which meant each visitor's browser contacted Google. No page on the site now loads anything from another company.

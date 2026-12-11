@@ -1,5 +1,16 @@
 
 
+## [6.40.97] — 2026-12-11
+### Security
+- Team audit log and member list: names were placed into the page without being escaped. A team member could save a credential whose name contained page markup, and it would be rendered when an admin opened the audit log. Scripts were already blocked by the content security policy, so this could alter the page but not run code. All names, emails and titles on those screens are now shown as plain text.
+### Fixed
+- Settings: the title, tabs and close button now stay in place while the settings scroll. Before, they scrolled off the top on long tabs. The window also keeps one height instead of jumping between tabs.
+- Settings on phones: all five tabs fit (Team was cut off), the window uses the full height, the session timeout slider is a normal slider again, switches sit beside their labels, and the token and data request controls no longer run off the edge.
+- Pop-up windows on phones: the title no longer sits against the close button.
+- Family tab on phones: the right edge was cut off, hiding part of Invite Member, Delete Group, Add Password and the remove buttons. Everything now fits.
+- Team audit log: the column headings ran together and did not line up with the rows. On phones each entry is now a short block instead of four squeezed columns.
+- Team members: the action buttons are larger and easier to hit, and the "No key" badge no longer wraps.
+
 ## [6.40.96] — 2026-12-11
 ### Fixed
 - Website on phones: the cookie notice covered about a third of the screen. It is now one short strip.

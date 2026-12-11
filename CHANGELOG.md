@@ -1,5 +1,11 @@
 
 
+## [6.40.100] — 2026-12-11
+### Changed
+- Removed the coloured status dots from the vault app and the website, as in the admin console. In the app: the score card issues, the Settings status badges, vault integrity, the activity feed, the anomaly and security briefing lists. On the website: the Trust, About, Enterprise, Extension and Status page headers, and the three dots drawn above code samples in the blog.
+- Security briefing items now show severity as a coloured edge, and anomaly alerts as coloured text, since the dot was the only place it appeared.
+- Kept: the live service indicators on the Status page, tag and group colour keys, and the typing indicator.
+
 ## [6.40.99] — 2026-12-11
 ### Changed
 - Admin console: removed the coloured status dots throughout (the pulsing "Live" dot on section headers, and the dots beside audit log rows, alerts, pending invites, approvals, activity events, connection status and tour hints). The text beside each one already said what it was.

@@ -1,5 +1,15 @@
 
 
+## [6.40.110] — 2026-12-14
+### Security
+Security review, part 2: who is allowed to do what inside an organisation.
+- Every signed-in route that takes an entry, folder, share or member number was checked to confirm it only acts on things belonging to the person asking. No case was found where one account could read or change another account's or another organisation's data.
+- Inside an organisation, 14 routes checked that you were a member but not that you were an admin. An ordinary member who called them directly could remove other members including the owner, change the security policy, change the single sign-on settings, send invitations including admin invitations, cancel invitations, run the compliance report and revoke service tokens. All 14 are now admin only.
+- A member could overwrite or move a team password they had no edit access to. This now needs write access to that password, or to be its creator or an admin.
+- The organisation owner can no longer be removed through the older member-removal route, and nobody can remove themselves through it.
+- A deactivated member is now refused on every organisation route. Before, this was checked route by route and some were missed. Team passwords were already withheld from deactivated members.
+- Pending approvals and directory sync status are shown to admins only.
+
 ## [6.40.109] — 2026-12-14
 ### Fixed
 - Releases 6.40.105 to 6.40.108 did not take effect on the server. The library updates in 6.40.105 raised Flask without raising a library it depends on (itsdangerous), so the server image failed to build and the previous version kept running. The scripts and pages from those releases were live; the server-side parts, including the post-quantum key hand-off and the new blog post, were not. Fixed, and everything from those releases is now live.

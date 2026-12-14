@@ -1,5 +1,76 @@
 
 
+## [6.40.108] — 2026-12-13
+### Added
+- Blog: "Post-quantum key sharing in HexVault". What a quantum computer threatens in a password manager, the one place it applied in HexVault, how the hybrid ECDH and ML-KEM-768 hand-off works, its limits, and how to check it yourself.
+### Changed
+- Security page: the Team and Family vault section now describes the hybrid post-quantum key grant and links to the post.
+
+## [6.40.107] — 2026-12-13
+### Security
+Post-quantum protection for shared vaults.
+- When a Team or Family vault key is passed from one member to another, it is now protected twice: by the existing ECDH P-256 exchange and by ML-KEM-768, the post-quantum standard published by NIST as FIPS 203. Both would have to be broken to read it. This is the one place HexVault relies on public-key cryptography, so it is the one place a copy of today's data could have been opened by a future quantum computer. Passwords, notes and vault keys at rest use AES-256, which is not affected in the same way.
+- Each member gets an ML-KEM key pair the next time they sign in. Its private half is stored only encrypted under that member's own vault key.
+- HexVault no longer creates a hand-off protected by ECDH alone, and the server refuses one. A member who has not signed in since this release receives the shared key after their next sign-in.
+- A hand-off made before this release and still waiting to be collected opens as before.
+- The ML-KEM code is the open-source noble-post-quantum library, checked here against NIST's published test vectors and a second independent implementation.
+- Limit that still applies: members' public keys are handed out by the server and are not yet verified between members, so this protects against anyone who reads or keeps a copy of the database, now or later, not against a server that swaps a key.
+
+## [6.40.106] — 2026-12-13
+### Security
+Security review, part 1: every place the app writes names and other text onto a page.
+- The functions that make text safe to show left one or both kinds of quotation mark alone in 25 of the 29 places they are defined, including the main one the vault uses. Text placed inside a tag's settings (a tooltip, a hidden value on a button) could close that setting early and add its own. All of them now handle the full set of characters.
+- Shared and Team vaults: a folder name, entry name or username written by another member was put on the page as it came. It is now shown as plain text.
+- Emergency access: the name and email of the person who named you, and the email of the person you named, were put on the page as they came. Fixed.
+- Confirmation and prompt boxes in the vault and in the admin console put their title and message on the page as they came, and many of them include an entry, folder or member name. They now show plain text, and keep their line breaks.
+- Settings: device names, addresses, access token names, share hints and the organisation name are now shown as plain text. The same fix was made in the activity log, share links, family invitations, the security reports and 22 places in the admin console.
+- The app's content security policy already stopped injected scripts from running, so this closes the remaining route: altering what a page shows or adding a form to it.
+### Fixed
+- Admin console: the "password reset sent" message showed an email address containing "&" with the code for the character in place of the character.
+
+## [6.40.105] — 2026-12-13
+### Fixed
+- Search engines: the public pages, robots.txt and sitemap.xml were covered by the general rate limit, and until 6.40.90 every visitor was counted as one address. A crawler arriving after an allowance ran out was told "429 Too Many Requests". Public pages are now exempt; sign-in and the API keep their limits.
+- Search engines: an address that does not exist now returns a real "Page not found" (404). It used to send visitors to the home page, which search engines treat as an error on the site.
+- Sitemap: removed /pricing, which redirects to the home page, and refreshed the dates on the 48 remaining pages.
+### Security
+- Updated four libraries that had published security advisories: Flask 3.0.0 to 3.1.3, PyJWT 2.8.0 to 2.15.0, requests 2.32.3 to 2.34.2, cryptography 44.0.0 to 50.0.1.
+
+## [6.40.104] — 2026-12-13
+### Changed
+- Website headings: section headings came in 15 sizes and sub-headings in 11. There are now three heading sizes (40px for the large statements on the home, HexGuard and About pages, 32px for sections, 24px inside articles, legal pages and call-to-action boxes) and four sub-heading sizes, chosen by where the heading sits.
+- Website body text: paragraphs came in 9 sizes with 7 line spacings. Body text is now 16px with 1.7 line spacing, lead paragraphs 18px, card text 14px and notes 13px.
+- Website body text is brighter and easier to read: it was shown at 52% strength and small print at 35%; they are now 70% and 50%.
+- Articles and legal pages: lines of text were up to 130 characters long. They are capped at about 72.
+
+## [6.40.103] — 2026-12-13
+### Changed
+One typeface across the product: IBM Plex Sans for everything you read, IBM Plex Mono only for code, passwords, one-time codes and keys.
+- Website: four pages (Extension, Extension Security, HexGuard, IAM) never loaded the font files and were showing each visitor's system font. They now match the rest of the site.
+- Website: about a third of the text outside code samples was set in the monospace face (section labels, footer headings, dates, tags, the language switch). It is now in IBM Plex Sans. Monospace is kept for code samples and technical values such as algorithm names.
+- Website: small capital labels were spaced anywhere from 0.03em to 0.27em. They now share one spacing. The HexVault name in the top bar is set the same way on every page.
+- Vault: passwords, one-time codes, setup keys, secure notes and share links were shown in Courier New, SF Mono, DM Mono or the browser's default monospace depending on the screen and the computer. They are all IBM Plex Mono now.
+- Admin console: figures, scores and times are in IBM Plex Sans with equal-width numerals instead of monospace.
+
+## [6.40.102] — 2026-12-13
+### Changed
+One standard across the vault app, the admin console and the website: 10px corners on buttons and inputs, 14px on cards and panels, 40px controls, no text under 11px, no glows, no colour-gradient text, no looping decoration, no status dots, no long dashes.
+- Website: buttons had seven corner sizes and heights from 31 to 54px; cards had ten corner sizes; page titles ran from 40 to 104px. Buttons, cards and page titles now each use one size across all 48 pages. Headline accent words are a flat colour instead of a gradient, and the hero card no longer shimmers.
+- Website wording: 645 sentences across 48 pages used a long dash. They are now written with a colon, comma or semicolon. Translations were carried over, so other languages are unaffected. Page titles and search descriptions were left alone.
+- Admin console: the sidebar had 50 sections in five groups, 36 of them under "Settings", and 31 carried a New, Live, AI or PDF tag. Sections are now in ten named groups that open and close and remember their state. The tags are gone except Critical on Breach Alarm and the unread count on Security Inbox. Between 600 and 1024px wide it now uses the same Menu button as phones.
+- Vault: Settings has a Legacy tab holding Emergency Access, Secure Digital Legacy and Digital Estate Planning, which were at the bottom of Security.
+- Vault: the Temporary Access form shows under Team Credentials only, not under the member list or audit log.
+- Vault: the header button that locks the vault and ends every session is labelled "Emergency lock", so it is no longer confused with the Lock button in the toolbar.
+- Vault: removed the glow from the logo and primary buttons, the drifting page background, the second onboarding tour button in Settings, and the filler line under Security Overview.
+
+## [6.40.101] — 2026-12-13
+### Changed
+- Vault header: the eleven controls were seven different heights (28 to 54px) with four corner sizes. They are now all 40px tall with the same corners, in one even row.
+- Vault toolbar: buttons are one height with the same corners.
+- Panels (stat cards, vault list, sidebars, score card) now share one corner size, and the stat cards are less padded. The "Click to filter" hint sits at the bottom of each card and is readable; it was shown at a quarter strength.
+- Text: sidebar labels were 10px and too faint to read comfortably; they are now 11px and clearer. Half-pixel sizes are rounded.
+- Wording: 64 messages in the vault joined two thoughts with a long dash. They are now plain sentences, for example "Connection error. Check your internet and try again". An expired ID now reads "(expired)".
+
 ## [6.40.100] — 2026-12-11
 ### Changed
 - Removed the coloured status dots from the vault app and the website, as in the admin console. In the app: the score card issues, the Settings status badges, vault integrity, the activity feed, the anomaly and security briefing lists. On the website: the Trust, About, Enterprise, Extension and Status page headers, and the three dots drawn above code samples in the blog.

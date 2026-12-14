@@ -1,5 +1,16 @@
 
 
+## [6.40.111] — 2026-12-14
+### Security
+Security review, part 3: signing in, two-factor and password reset.
+- Two-factor: on an account with no backup codes, a wrong code caused a server error instead of a refusal, and the failed attempt was not counted. Someone who already had the master password could keep guessing codes without the account locking. Wrong codes are now refused and counted, and five lock the account for 15 minutes like any other failed sign-in.
+- Two-factor seeds were stored in the database as they were generated. They are now encrypted with the server key. Existing seeds are encrypted the next time their owner signs in. This applies to admin console accounts too.
+- Password reset links were stored in the database as sent, so a copy of the database contained working links. Only a hash is stored now. Links already issued keep working.
+- Reset links from the older request route lasted 24 hours. Both routes now give one hour.
+- A reset link is used up before the password changes, so two requests arriving together cannot both succeed on one link.
+- A password reset now also removes the account's API tokens and remembered devices, as well as ending its sessions.
+- Signing in with a wrong master password gave a different message from an unknown username, which confirmed that an account existed. Both now say "Incorrect username or master password."
+
 ## [6.40.110] — 2026-12-14
 ### Security
 Security review, part 2: who is allowed to do what inside an organisation.

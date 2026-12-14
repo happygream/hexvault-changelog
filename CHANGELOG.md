@@ -1,5 +1,17 @@
 
 
+## [6.40.112] — 2026-12-14
+### Security
+Security review, part 3 continued: single sign-on, email domains, changing email address and passkeys.
+- Single sign-on could sign someone in as an account outside their organisation. An organisation's identity provider only had to assert the email address of a HexVault account that was in no organisation, and that account was moved into the organisation and signed in without its master password or two-factor code. Single sign-on now signs in existing, active members of the organisation only. The encrypted vault contents were not readable this way, because they need the master password.
+- An organisation could list any email domain as its own without proof, and accounts on that domain were then placed in the organisation automatically, at sign-up and at their next sign-in. Only domains HexVault has verified for an organisation do this now, and an existing account is never moved into an organisation at sign-in.
+- Single sign-on creates a new account only for an address on a domain verified for that organisation.
+- Changing your email address took effect at once, without proving you controlled the new address. Emergency access matches people by email address, so an account could claim an address someone had named as their emergency contact. The address now changes only after a link sent to the new address is opened.
+- Passkeys: the check that confirms a passkey did not verify the signature. It accepted any request naming a registered passkey and returned a token. Nothing on the server accepted that token, so it did not sign anyone in. The check now verifies the signature, the site, the challenge and that fingerprint, face or PIN was used, and no token is issued. A passkey confirms who you are; the vault still needs your master password.
+- Asking whether a username has a passkey now gives the same reply for unknown usernames and users without one.
+### Changed
+- After a passkey is confirmed, the sign-in screen asks for the master password. Passkeys saved before this release need to be removed and added again in Settings.
+
 ## [6.40.111] — 2026-12-14
 ### Security
 Security review, part 3: signing in, two-factor and password reset.

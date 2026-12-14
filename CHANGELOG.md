@@ -1,5 +1,10 @@
 
 
+## [6.40.109] — 2026-12-14
+### Fixed
+- Releases 6.40.105 to 6.40.108 did not take effect on the server. The library updates in 6.40.105 raised Flask without raising a library it depends on (itsdangerous), so the server image failed to build and the previous version kept running. The scripts and pages from those releases were live; the server-side parts, including the post-quantum key hand-off and the new blog post, were not. Fixed, and everything from those releases is now live.
+- The update script reported success when the image build had failed. It now stops, leaves the running version alone, and confirms the running version at the end.
+
 ## [6.40.108] — 2026-12-13
 ### Added
 - Blog: "Post-quantum key sharing in HexVault". What a quantum computer threatens in a password manager, the one place it applied in HexVault, how the hybrid ECDH and ML-KEM-768 hand-off works, its limits, and how to check it yourself.

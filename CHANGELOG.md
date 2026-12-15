@@ -1,5 +1,25 @@
 
 
+## [6.40.114] — 2026-12-15
+### Security
+Security review, part 4 continued: admin setup links and request checks.
+- Admin setup links are now stored as a hash, like password reset links, so a copy of the database does not contain usable links. Links already emailed keep working.
+- A setup link is now claimed in a single step, so it can only ever be used once even if two requests arrive together.
+- The check that confirms a change came from the app itself now also covers PATCH requests (renaming an organisation, granting admin, moving a team password, favourites and pins). These were already protected by the browser's cookie rules; this adds the second check the other request types have.
+- That check now compares in constant time.
+
+## [6.40.113] — 2026-12-14
+### Security
+Security review, part 4: the admin console and SCIM.
+- An organisation admin could add any HexVault account to their organisation without that person agreeing, from the admin console or through SCIM. Once added, the account was subject to that organisation's admin controls (locking its vault, ending its sessions, forcing a password reset), and through SCIM it could also be signed in to with the organisation's single sign-on. Existing accounts now join only by accepting an invitation, unless their email domain has been verified for the organisation.
+- SCIM could create accounts for addresses on domains the organisation had only claimed. It now creates accounts only on verified domains.
+- The admin console listed data protection requests from every organisation. It now lists only requests from the admin's own members.
+- Bulk add in the admin console failed with an error after adding the first matching account. It now works, and is limited to verified domains.
+- A SCIM group could include people outside the organisation. It no longer can.
+- Turning off two-factor for an admin console account asked for a code but did not check it. It now does.
+### Fixed
+- The first sign-in link emailed to a person created through SCIM did not work after 6.40.111. It does again, and is stored as a hash like other reset links.
+
 ## [6.40.112] — 2026-12-14
 ### Security
 Security review, part 3 continued: single sign-on, email domains, changing email address and passkeys.
